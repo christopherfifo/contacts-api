@@ -13,6 +13,7 @@ public class ContactDTO {
     @Email(message = "Email inválido")
     private String email;
 
+    @jakarta.validation.constraints.Size(min = 8, max = 15, message = "O telefone deve ter entre 8 e 15 caracteres")
     private String telefone;
     private List<AddressDTO> addresses;
 

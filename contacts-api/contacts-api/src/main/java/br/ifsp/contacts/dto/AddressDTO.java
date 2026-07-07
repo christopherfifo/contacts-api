@@ -8,17 +8,19 @@ public class AddressDTO {
     @NotBlank(message = "Rua é obrigatória")
     private String rua;
 
-    private String numero;
     private String cidade;
+    private String estado;
+    private String cep;
     private Long contactId;
 
     public AddressDTO() {}
 
-    public AddressDTO(Long id, String rua, String numero, String cidade, Long contactId) {
+    public AddressDTO(Long id, String rua, String cidade, String estado, String cep, Long contactId) {
         this.id = id;
         this.rua = rua;
-        this.numero = numero;
         this.cidade = cidade;
+        this.estado = estado;
+        this.cep = cep;
         this.contactId = contactId;
     }
 
@@ -26,10 +28,12 @@ public class AddressDTO {
     public void setId(Long id) { this.id = id; }
     public String getRua() { return rua; }
     public void setRua(String rua) { this.rua = rua; }
-    public String getNumero() { return numero; }
-    public void setNumero(String numero) { this.numero = numero; }
     public String getCidade() { return cidade; }
     public void setCidade(String cidade) { this.cidade = cidade; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+    public String getCep() { return cep; }
+    public void setCep(String cep) { this.cep = cep; }
     public Long getContactId() { return contactId; }
     public void setContactId(Long contactId) { this.contactId = contactId; }
 }

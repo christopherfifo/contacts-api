@@ -35,7 +35,7 @@ public class AddressController {
         Contact contact = contactRepository.findById(contactId)
                 .orElseThrow(() -> new ResourceNotFoundException("Contato não encontrado: " + contactId));
                 
-        Address address = new Address(addressDTO.getRua(), addressDTO.getNumero(), addressDTO.getCidade());
+        Address address = new Address(addressDTO.getRua(), addressDTO.getCidade(), addressDTO.getEstado(), addressDTO.getCep());
         address.setContact(contact);
         
         Address saved = addressRepository.save(address);
@@ -52,8 +52,9 @@ public class AddressController {
                 .orElseThrow(() -> new ResourceNotFoundException("Endereço não encontrado: " + addressId));
                 
         address.setRua(addressDTO.getRua());
-        address.setNumero(addressDTO.getNumero());
         address.setCidade(addressDTO.getCidade());
+        address.setEstado(addressDTO.getEstado());
+        address.setCep(addressDTO.getCep());
         
         Address updated = addressRepository.save(address);
         return convertToDTO(updated);
@@ -68,6 +69,6 @@ public class AddressController {
     }
 
     private AddressDTO convertToDTO(Address address) {
-        return new AddressDTO(address.getId(), address.getRua(), address.getNumero(), address.getCidade(), address.getContact().getId());
+        return new AddressDTO(address.getId(), address.getRua(), address.getCidade(), address.getEstado(), address.getCep(), address.getContact().getId());
     }
 }
